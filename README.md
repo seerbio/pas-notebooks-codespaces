@@ -228,7 +228,7 @@ If you need additional packages or have suggestions for improving this environme
 - Solution: Rebuild the container (see Customization section)
 
 **Problem: Package not found**
-- Solution: Add it to `requirements.txt` (Python) or `install-r-packages.R` (R) and rebuild
+- Solution: Add it to `pyproject.toml` (Python) or install via `pak::pkg_install()` (R) and rebuild
 
 **Problem: Out of memory**
 - Solution: Try a larger Codespace machine type (requires paid plan)

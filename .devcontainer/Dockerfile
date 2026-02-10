@@ -2,6 +2,8 @@
 FROM mcr.microsoft.com/devcontainers/python:3.11
 
 # GitHub Personal Access Token for private repositories
+# Set this as a Codespace secret: GITHUB_PAT_GITHUB_COM
+# If not set, installation of private packages (PASAIUtils) may fail
 ARG GITHUB_PAT_GITHUB_COM=DEFINEME
 
 # Install R and basic system dependencies
