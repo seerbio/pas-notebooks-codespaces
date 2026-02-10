@@ -1,3 +1,6 @@
+# Seer packages
+seer-pas-sdk
+
 # Core scientific computing packages
 numpy>=1.24.0
 pandas>=2.0.0

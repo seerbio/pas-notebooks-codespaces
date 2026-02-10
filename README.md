@@ -2,6 +2,14 @@
 
 This repository provides a ready-to-use GitHub Codespaces environment for running PAS (Prostate-specific Antigen Study) notebooks with both Python and R support.
 
+## 🔐 Prerequisites
+
+Before using this Codespace, you may need to configure a GitHub Personal Access Token for accessing private Seer R packages:
+
+- **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token for private repositories (needed for PASAIUtils package)
+
+This can be set as a Codespace secret in your repository settings.
+
 ## 🚀 Quick Start
 
 ### Option 1: Using GitHub Codespaces (Recommended for Beginners)
@@ -36,6 +44,7 @@ If you prefer the traditional Jupyter interface:
 This environment comes pre-configured with:
 
 ### Python Packages
+- **Seer Packages:** seer-pas-sdk
 - **Core Scientific Computing:** NumPy, Pandas, SciPy
 - **Visualization:** Matplotlib, Seaborn, Plotly
 - **Machine Learning:** scikit-learn
@@ -43,11 +52,36 @@ This environment comes pre-configured with:
 - **Jupyter:** JupyterLab, Notebook, IPython
 
 ### R Packages
-- **Tidyverse:** Complete suite of data science packages
-- **Visualization:** ggplot2, plotly
-- **Data Manipulation:** dplyr, tidyr, readr
-- **Notebook Support:** rmarkdown, knitr
-- **Utilities:** readxl, writexl, lubridate, stringr
+**Core Data Science:**
+- **tidyverse:** Complete suite of data science packages
+- **dplyr, tidyr, readr:** Data manipulation (part of tidyverse)
+- **ggplot2:** Data visualization
+- **patchwork:** Combine multiple plots
+- **ggrepel:** Better text positioning in plots
+- **plotly:** Interactive visualizations
+- **reticulate:** R interface to Python
+
+**Statistical Analysis:**
+- **lme4:** Linear mixed-effects models
+- **performance:** Model quality assessment
+- **panelr:** Panel data analysis
+- **parameters:** Extract and describe model parameters
+
+**Utilities:**
+- **sessioninfo:** Session and package information
+- **httr2:** Modern HTTP client
+- **ellmer:** LLM (Large Language Model) integration
+- **paws.common:** AWS SDK utilities
+
+**Bioconductor Packages:**
+- **iq:** Protein quantification
+- **QFeatures:** Quantitative mass spectrometry features
+- **msqrob2:** Robust differential analysis for proteomics
+
+**Seer Custom Packages:**
+- **PASAIUtils:** Utilities for PAS AI notebooks
+
+**Note:** This environment uses the `pak` package manager for R, which automatically handles system dependencies.
 
 ### VSCode Extensions
 - Python
@@ -93,27 +127,40 @@ This environment comes pre-configured with:
 
 ### Adding Python Packages
 
-Edit `requirements.txt` and add your package:
-```
-your-package-name>=version
+Edit `pyproject.toml` and add your package to the dependencies list:
+```toml
+[project]
+dependencies = [
+    "your-package-name>=version",
+    # ... other packages
+]
 ```
 
 Then rebuild your Codespace or run:
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ### Adding R Packages
 
-Edit `.devcontainer/install-r-packages.R` and add:
+The easiest way to add R packages is using the `pak` package manager, which automatically handles system dependencies.
+
+In an R console or notebook:
 ```r
-install.packages("your-package-name")
+# Install from CRAN
+pak::pkg_install("package-name")
+
+# Install from GitHub
+pak::pkg_install("github::username/repo")
+
+# Install from Bioconductor
+pak::pkg_install("bioc::package-name")
 ```
 
-Then rebuild your Codespace or run in R:
-```r
-install.packages("your-package-name")
-```
+To make the package permanent, add it to the Dockerfile:
+1. Edit `.devcontainer/Dockerfile`
+2. Add your package to the pak::pkg_install() command
+3. Rebuild the container
 
 ### Rebuilding the Container
 
@@ -148,10 +195,10 @@ pas_notebooks_codespaces/
 ├── .devcontainer/           # Dev container configuration
 │   ├── devcontainer.json    # Codespaces settings
 │   ├── Dockerfile           # Container image definition
-│   ├── install-r-packages.R # R packages to install
+│   ├── install-r-packages.R # R packages reference (installed via Dockerfile)
 │   └── post-create.sh       # Post-creation setup script
 ├── notebooks/               # Place your notebooks here
-├── requirements.txt         # Python dependencies
+├── pyproject.toml          # Python dependencies and project configuration
 └── README.md               # This file
 ```
 
