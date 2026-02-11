@@ -18,10 +18,8 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python packages from pyproject.toml
-COPY pyproject.toml /tmp/pip-tmp/
-RUN pip3 --disable-pip-version-check --no-cache-dir install /tmp/pip-tmp \
-    && rm -rf /tmp/pip-tmp
+# Note: Python packages are installed in a virtual environment during post-create
+# See .devcontainer/post-create.sh for Python package installation
 
 # Install R development packages (pak package manager)
 RUN Rscript \
