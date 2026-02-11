@@ -25,21 +25,22 @@
         "REditorSupport.r"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.defaultInterpreterPath": "${workspaceFolder}/notebooks/.venv/bin/python",
         "python.linting.enabled": true,
         "python.linting.pylintEnabled": true,
-        "python.formatting.autopep8Path": "/usr/local/bin/autopep8",
-        "python.formatting.blackPath": "/usr/local/bin/black",
-        "python.linting.flake8Path": "/usr/local/bin/flake8",
-        "python.linting.pycodestylePath": "/usr/local/bin/pycodestyle",
-        "python.linting.pydocstylePath": "/usr/local/bin/pydocstyle",
-        "python.linting.pylintPath": "/usr/local/bin/pylint",
+        "python.formatting.autopep8Path": "${workspaceFolder}/notebooks/.venv/bin/autopep8",
+        "python.formatting.blackPath": "${workspaceFolder}/notebooks/.venv/bin/black",
+        "python.linting.flake8Path": "${workspaceFolder}/notebooks/.venv/bin/flake8",
+        "python.linting.pycodestylePath": "${workspaceFolder}/notebooks/.venv/bin/pycodestyle",
+        "python.linting.pydocstylePath": "${workspaceFolder}/notebooks/.venv/bin/pydocstyle",
+        "python.linting.pylintPath": "${workspaceFolder}/notebooks/.venv/bin/pylint",
         "jupyter.notebookFileRoot": "${workspaceFolder}"
       }
     }
   },
   "containerEnv": {
-    "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
+    "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}",
+    "PAS_VENV": "${containerWorkspaceFolder}/notebooks/.venv"
   },
   "forwardPorts": [8888],
   "postCreateCommand": "bash .devcontainer/post-create.sh",

@@ -19,7 +19,7 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python packages from pyproject.toml
-COPY pyproject.toml /tmp/pip-tmp/
+COPY notebooks/pyproject.toml /tmp/pip-tmp/
 RUN pip3 --disable-pip-version-check --no-cache-dir install /tmp/pip-tmp \
     && rm -rf /tmp/pip-tmp
 
