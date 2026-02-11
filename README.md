@@ -154,11 +154,39 @@ This environment comes pre-configured with:
    ```
 4. Press `Shift + Enter` to run the cell
 
+## 🔗 Connecting to PAS
+
+To use the Seer PAS SDK in your Python notebooks:
+
+```python
+import os
+from seer_pas_sdk import SeerSDK
+
+# Credentials are automatically loaded from environment variables
+username = os.getenv("PAS_USERNAME")
+password = os.getenv("PAS_PASSWORD")
+instance = os.getenv("PAS_INSTANCE")
+tenant = os.getenv("PAS_TENANT")
+
+if not all([username, password, instance, tenant]):
+    print("⚠️  PAS credentials not found!")
+    print("Run: source .devcontainer/setup-pas-credentials.sh")
+else:
+    # Connect to PAS
+    sdk = SeerSDK(username, password, instance=instance, tenant=tenant)
+    print("✓ Connected to PAS successfully!")
+```
+
+If you haven't set up your credentials yet, run this in a terminal:
+```bash
+source .devcontainer/setup-pas-credentials.sh
+```
+
 ## 🔧 Customization
 
 ### Adding Python Packages
 
-Edit `pyproject.toml` and add your package to the dependencies list:
+Edit `notebooks/pyproject.toml` and add your package to the dependencies list:
 ```toml
 [project]
 dependencies = [
@@ -169,7 +197,7 @@ dependencies = [
 
 Then rebuild your Codespace or run:
 ```bash
-pip install -e .
+pip install -e notebooks/
 ```
 
 ### Adding R Packages
@@ -226,10 +254,11 @@ pas_notebooks_codespaces/
 ├── .devcontainer/           # Dev container configuration
 │   ├── devcontainer.json    # Codespaces settings
 │   ├── Dockerfile           # Container image definition
-│   ├── install-r-packages.R # R packages reference (installed via Dockerfile)
 │   └── post-create.sh       # Post-creation setup script
 ├── notebooks/               # Place your notebooks here
-├── pyproject.toml          # Python dependencies and project configuration
+│   ├── pyproject.toml       # Python dependencies and project configuration
+│   ├── sample_python_notebook.ipynb
+│   └── sample_r_notebook.ipynb
 └── README.md               # This file
 ```
 
