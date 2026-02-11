@@ -31,7 +31,7 @@
 #
 # Seer custom packages:
 # - PASToolsR: Tools for PAS analysis (from GitHub: seerbio/PASToolsR)
-# - PASAIUtils: Utilities for PAS AI notebooks (from GitHub: seerbio/pas-ai-notebooks-internal)
+#   Note: PASToolsR now includes utilities previously in PASAIUtils
 #
 # Installation command used in Dockerfile:
 # pak::pkg_install(c("any::sessioninfo", "reticulate", "tidyverse", "ggplot2", 
@@ -40,6 +40,6 @@
 #   "paws.common", "bioc::iq", "bioc::QFeatures", "bioc::msqrob2"), 
 #   upgrade=TRUE)
 #
-# pak::pkg_install(c("github::seerbio/PASToolsR", "github::seerbio/pas-ai-notebooks-internal/PASAIUtils"))
+# pak::pkg_install("github::seerbio/PASToolsR")
 
 cat("This file is for reference only. Packages are installed in the Dockerfile.\n")
