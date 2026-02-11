@@ -2,9 +2,12 @@
 FROM mcr.microsoft.com/devcontainers/python:3.11
 
 # GitHub Personal Access Token for private repositories
-# Set this as a Codespace secret: GITHUB_PAT_GITHUB_COM
+# Set this as a Codespace secret: GITHUB_PAT_GITHUB_COM or SEERBIO_GITHUB_PAT
 # If not set, installation of private packages (PASToolsR) may fail
 ARG GITHUB_PAT_GITHUB_COM=DEFINEME
+
+# Set GITHUB_PAT environment variable for pak to use when accessing private repos
+ENV GITHUB_PAT=${GITHUB_PAT_GITHUB_COM}
 
 # Install R and basic system dependencies
 # Note: pak will handle most R package system dependencies automatically

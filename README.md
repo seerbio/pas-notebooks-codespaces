@@ -4,11 +4,18 @@ This repository provides a ready-to-use GitHub Codespaces environment for runnin
 
 ## 🔐 Prerequisites
 
-Before using this Codespace, you may need to configure a GitHub Personal Access Token for accessing private Seer R packages:
+Before using this Codespace, you need to configure a GitHub Personal Access Token for accessing private Seer R packages:
 
-- **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token for private repositories (needed for PASToolsR package)
+- **SEERBIO_GITHUB_PAT** or **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token with access to seerbio organization private repositories (needed for PASToolsR package)
 
-This can be set as a Codespace secret in your repository settings.
+### Setting up the secret:
+1. Go to repository Settings → Secrets and variables → Codespaces
+2. Click "New repository secret"
+3. Name: `SEERBIO_GITHUB_PAT` (or `GITHUB_PAT_GITHUB_COM`)
+4. Value: Your GitHub PAT with repo access to seerbio organization
+5. Click "Add secret"
+
+The devcontainer will automatically use this secret during build and at runtime for `pak` to install private packages.
 
 ## 🚀 Quick Start
 
