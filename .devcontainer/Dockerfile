@@ -6,8 +6,8 @@ FROM mcr.microsoft.com/devcontainers/python:3.11
 # If not set, installation of private packages (PASToolsR) may fail
 ARG GITHUB_PAT_GITHUB_COM=DEFINEME
 
-# Set GITHUB_PAT environment variable for pak to use when accessing private repos
-ENV GITHUB_PAT=${GITHUB_PAT_GITHUB_COM}
+# Set GITHUB_PAT_GITHUB_COM environment variable for pak to use when accessing private repos
+ENV GITHUB_PAT_GITHUB_COM=${GITHUB_PAT_GITHUB_COM}
 
 # Install R and basic system dependencies
 # Note: pak will handle most R package system dependencies automatically
@@ -15,7 +15,6 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get -y install --no-install-recommends \
     r-base \
     r-base-dev \
-    pandoc \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -36,7 +35,7 @@ RUN Rscript \
 
 # Pre-install public R packages required by PAS AI notebooks
 RUN Rscript \
-    -e 'pak::pkg_install(c("any::sessioninfo", "reticulate", "tidyverse", "ggplot2", "patchwork", "ggrepel", "plotly", "lme4", "performance", "github::jacob-long/panelr", "parameters", "httr2", "ellmer", "paws.common", "bioc::iq", "bioc::QFeatures", "bioc::msqrob2"), upgrade=TRUE)'
+    -e 'pak::pkg_install(c("any::sessioninfo", "reticulate", "tidyverse", "ggplot2", "patchwork", "ggrepel", "plotly", "lme4", "performance", "parameters", "httr2", "bioc::iq", "bioc::QFeatures", "bioc::msqrob2"), upgrade=TRUE)'
 
 # Pre-install Seer R packages (public or bound to PAS AI) required by PAS AI notebooks
 RUN Rscript \
