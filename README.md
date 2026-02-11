@@ -8,7 +8,7 @@ Before using this Codespace, you need to configure a GitHub Personal Access Toke
 
 - **SEERBIO_GITHUB_PAT** (recommended) or **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token with access to seerbio organization private repositories (needed for PASToolsR package)
 
-### Setting up the secret:
+### Setting up the GitHub secret:
 1. Go to repository Settings → Secrets and variables → Codespaces
 2. Click "New repository secret"
 3. Name: `SEERBIO_GITHUB_PAT` (recommended) or `GITHUB_PAT_GITHUB_COM`
@@ -18,6 +18,21 @@ Before using this Codespace, you need to configure a GitHub Personal Access Toke
 **Note:** Set only one of these secrets. If both are set, SEERBIO_GITHUB_PAT takes precedence.
 
 The devcontainer will automatically use this secret during build and at runtime for `pak` to install private packages.
+
+## 🔑 PAS Credentials Setup
+
+To connect to the Proteograph Analysis Suite (PAS) API, you'll need your PAS username and password. When you first open the Codespace, you'll be prompted to enter these credentials. They will be stored securely in your home directory and automatically loaded in future sessions.
+
+**You can also set them later by running:**
+```bash
+source .devcontainer/setup-pas-credentials.sh
+```
+
+The following environment variables will be configured:
+- `SEER_PAS_USERNAME` - Your PAS username
+- `SEER_PAS_PASSWORD` - Your PAS password
+
+These credentials are stored locally in your Codespace and are not committed to the repository.
 
 ## 🚀 Quick Start
 
@@ -29,12 +44,17 @@ The devcontainer will automatically use this secret during build and at runtime 
    - Click `Create codespace on main` (or your desired branch)
    - Wait for the environment to build (first time may take 5-10 minutes)
 
-2. **Start Working:**
-   - Once the Codespace opens, you'll have a full VSCode environment in your browser
+2. **Configure PAS Credentials:**
+   - When the Codespace opens, you'll be prompted to enter your PAS username and password
+   - These credentials will be stored securely and loaded automatically in future sessions
+   - You can skip this step and configure credentials later if needed
+
+3. **Start Working:**
+   - Once setup is complete, you'll have a full VSCode environment in your browser
    - All dependencies (Python, R, Jupyter) are pre-installed
    - Create your notebooks in the `notebooks/` folder
 
-3. **Run Jupyter Notebooks:**
+4. **Run Jupyter Notebooks:**
    - Open or create a `.ipynb` file
    - VSCode will automatically detect it as a Jupyter notebook
    - Select your kernel (Python 3 or R) from the top-right corner
@@ -241,6 +261,11 @@ If you need additional packages or have suggestions for improving this environme
 
 **Problem: Out of memory**
 - Solution: Try a larger Codespace machine type (requires paid plan)
+
+**Problem: PAS connection failed or credentials not set**
+- Solution: Run `source .devcontainer/setup-pas-credentials.sh` to enter your credentials
+- Check that environment variables are set: `echo $SEER_PAS_USERNAME`
+- Credentials are stored in `~/.pas_credentials` (not committed to git)
 
 ---
 

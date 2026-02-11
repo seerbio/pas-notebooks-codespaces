@@ -11,6 +11,32 @@ We've included two sample notebooks to help you get started:
 
 Feel free to explore, modify, or delete these samples as needed.
 
+## Connecting to PAS
+
+To use the Seer PAS SDK in your Python notebooks:
+
+```python
+import os
+from seer_pas_sdk import SeerSDK
+
+# Credentials are automatically loaded from environment variables
+username = os.getenv("SEER_PAS_USERNAME")
+password = os.getenv("SEER_PAS_PASSWORD")
+
+if not username or not password:
+    print("⚠️  PAS credentials not found!")
+    print("Run: source .devcontainer/setup-pas-credentials.sh")
+else:
+    # Connect to PAS
+    sdk = SeerSDK(username, password)
+    print("✓ Connected to PAS successfully!")
+```
+
+If you haven't set up your credentials yet, run this in a terminal:
+```bash
+source .devcontainer/setup-pas-credentials.sh
+```
+
 ## Creating New Notebooks
 
 ### In VSCode (Recommended)
