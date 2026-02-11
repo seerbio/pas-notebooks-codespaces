@@ -1,12 +1,19 @@
 {
   "name": "PAS Notebooks - Python & R",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": "..",
-    "args": {
-      "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
-    }
-  },
+  
+  // OPTION 1: Use pre-built image (FAST - recommended for users, no build time)
+  // Uncomment the line below and comment out the "build" section
+  "image": "ghcr.io/seerbio/pas_notebooks_codespaces/devcontainer:latest",
+  
+  // OPTION 2: Build locally (SLOW - only for testing changes to Dockerfile)
+  // Uncomment the "build" section below and comment out the "image" line
+  // "build": {
+  //   "dockerfile": "Dockerfile",
+  //   "context": "..",
+  //   "args": {
+  //     "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
+  //   }
+  // },
   "customizations": {
     "vscode": {
       "extensions": [
