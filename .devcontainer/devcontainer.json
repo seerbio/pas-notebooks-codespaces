@@ -1,0 +1,40 @@
+{
+  "name": "PAS Notebooks - Python & R",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-keymap",
+        "ms-toolsai.jupyter-renderers",
+        "REditorSupport.r"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.autopep8Path": "/usr/local/bin/autopep8",
+        "python.formatting.blackPath": "/usr/local/bin/black",
+        "python.linting.flake8Path": "/usr/local/bin/flake8",
+        "python.linting.pycodestylePath": "/usr/local/bin/pycodestyle",
+        "python.linting.pydocstylePath": "/usr/local/bin/pydocstyle",
+        "python.linting.pylintPath": "/usr/local/bin/pylint",
+        "jupyter.notebookFileRoot": "${workspaceFolder}"
+      }
+    }
+  },
+  "containerEnv": {
+    "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
+  },
+  "forwardPorts": [8888],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "remoteUser": "vscode"
+}
