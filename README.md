@@ -6,7 +6,7 @@ This repository provides a ready-to-use GitHub Codespaces environment for runnin
 
 Before using this Codespace, you may need to configure a GitHub Personal Access Token for accessing private Seer R packages:
 
-- **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token for private repositories (needed for PASAIUtils package)
+- **GITHUB_PAT_GITHUB_COM**: GitHub Personal Access Token for private repositories (needed for PASToolsR and PASAIUtils packages)
 
 This can be set as a Codespace secret in your repository settings.
 
@@ -79,6 +79,7 @@ This environment comes pre-configured with:
 - **msqrob2:** Robust differential analysis for proteomics
 
 **Seer Custom Packages:**
+- **PASToolsR:** Tools for PAS analysis
 - **PASAIUtils:** Utilities for PAS AI notebooks
 
 **Note:** This environment uses the `pak` package manager for R, which automatically handles system dependencies.

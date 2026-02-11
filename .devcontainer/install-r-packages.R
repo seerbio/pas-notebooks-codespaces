@@ -30,6 +30,7 @@
 # - msqrob2: Robust differential analysis
 #
 # Seer custom packages:
+# - PASToolsR: Tools for PAS analysis (from GitHub: seerbio/PASToolsR)
 # - PASAIUtils: Utilities for PAS AI notebooks (from GitHub: seerbio/pas-ai-notebooks-internal)
 #
 # Installation command used in Dockerfile:
@@ -39,6 +40,6 @@
 #   "paws.common", "bioc::iq", "bioc::QFeatures", "bioc::msqrob2"), 
 #   upgrade=TRUE)
 #
-# pak::pkg_install("github::seerbio/pas-ai-notebooks-internal/PASAIUtils")
+# pak::pkg_install(c("github::seerbio/PASToolsR", "github::seerbio/pas-ai-notebooks-internal/PASAIUtils"))
 
 cat("This file is for reference only. Packages are installed in the Dockerfile.\n")
