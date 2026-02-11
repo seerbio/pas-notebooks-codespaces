@@ -10,8 +10,8 @@ if [ -f "$CREDS_FILE" ]; then
     # Source existing credentials
     source "$CREDS_FILE"
     
-    # Check if both variables are set and not empty
-    if [ -n "$SEER_PAS_USERNAME" ] && [ -n "$SEER_PAS_PASSWORD" ]; then
+    # Check if all required variables are set and not empty
+    if [ -n "$PAS_USERNAME" ] && [ -n "$PAS_PASSWORD" ] && [ -n "$PAS_INSTANCE" ] && [ -n "$PAS_TENANT" ]; then
         echo "✓ PAS credentials already configured"
         exit 0
     fi
@@ -55,9 +55,35 @@ if [ -z "$password" ]; then
     exit 0
 fi
 
+# Prompt for PAS instance
+read -p "Enter your PAS instance (e.g., US, EU): " instance
+
+# Validate instance is not empty
+if [ -z "$instance" ]; then
+    echo ""
+    echo "⚠ PAS instance cannot be empty. Credentials not saved."
+    echo "To configure later, run: source .devcontainer/setup-pas-credentials.sh"
+    echo ""
+    exit 0
+fi
+
+# Prompt for PAS tenant
+read -p "Enter your PAS tenant name: " tenant
+
+# Validate tenant is not empty
+if [ -z "$tenant" ]; then
+    echo ""
+    echo "⚠ PAS tenant cannot be empty. Credentials not saved."
+    echo "To configure later, run: source .devcontainer/setup-pas-credentials.sh"
+    echo ""
+    exit 0
+fi
+
 # Save credentials to file
-echo "export SEER_PAS_USERNAME=\"$username\"" > "$CREDS_FILE"
-echo "export SEER_PAS_PASSWORD=\"$password\"" >> "$CREDS_FILE"
+echo "export PAS_USERNAME=\"$username\"" > "$CREDS_FILE"
+echo "export PAS_PASSWORD=\"$password\"" >> "$CREDS_FILE"
+echo "export PAS_INSTANCE=\"$instance\"" >> "$CREDS_FILE"
+echo "export PAS_TENANT=\"$tenant\"" >> "$CREDS_FILE"
 
 # Secure the file (only owner can read/write)
 chmod 600 "$CREDS_FILE"
@@ -81,6 +107,8 @@ echo "Your credentials are stored in: $CREDS_FILE"
 echo "They will be automatically loaded in future terminal sessions."
 echo ""
 echo "Environment variables set:"
-echo "  - SEER_PAS_USERNAME"
-echo "  - SEER_PAS_PASSWORD"
+echo "  - PAS_USERNAME"
+echo "  - PAS_PASSWORD"
+echo "  - PAS_INSTANCE"
+echo "  - PAS_TENANT"
 echo ""

@@ -21,7 +21,7 @@ The devcontainer will automatically use this secret during build and at runtime 
 
 ## 🔑 PAS Credentials Setup
 
-To connect to the Proteograph Analysis Suite (PAS) API, you'll need your PAS username and password. When you first open the Codespace, you'll be prompted to enter these credentials. They will be stored securely in your home directory and automatically loaded in future sessions.
+To connect to the Proteograph Analysis Suite (PAS) API, you'll need your PAS credentials. When you first open the Codespace, you'll be prompted to enter these credentials. They will be stored securely in your home directory and automatically loaded in future sessions.
 
 **You can also set them later by running:**
 ```bash
@@ -29,8 +29,10 @@ source .devcontainer/setup-pas-credentials.sh
 ```
 
 The following environment variables will be configured:
-- `SEER_PAS_USERNAME` - Your PAS username
-- `SEER_PAS_PASSWORD` - Your PAS password
+- `PAS_USERNAME` - Your PAS username
+- `PAS_PASSWORD` - Your PAS password
+- `PAS_INSTANCE` - Your PAS instance (e.g., US, EU)
+- `PAS_TENANT` - Your PAS tenant name
 
 These credentials are stored locally in your Codespace and are not committed to the repository.
 
@@ -264,7 +266,7 @@ If you need additional packages or have suggestions for improving this environme
 
 **Problem: PAS connection failed or credentials not set**
 - Solution: Run `source .devcontainer/setup-pas-credentials.sh` to enter your credentials
-- Check that environment variables are set: `echo $SEER_PAS_USERNAME`
+- Check that environment variables are set: `echo $PAS_USERNAME`
 - Credentials are stored in `~/.pas_credentials` (not committed to git)
 
 ---

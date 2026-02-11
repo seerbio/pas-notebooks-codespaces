@@ -20,15 +20,17 @@ import os
 from seer_pas_sdk import SeerSDK
 
 # Credentials are automatically loaded from environment variables
-username = os.getenv("SEER_PAS_USERNAME")
-password = os.getenv("SEER_PAS_PASSWORD")
+username = os.getenv("PAS_USERNAME")
+password = os.getenv("PAS_PASSWORD")
+instance = os.getenv("PAS_INSTANCE")
+tenant = os.getenv("PAS_TENANT")
 
-if not username or not password:
+if not all([username, password, instance, tenant]):
     print("⚠️  PAS credentials not found!")
     print("Run: source .devcontainer/setup-pas-credentials.sh")
 else:
     # Connect to PAS
-    sdk = SeerSDK(username, password)
+    sdk = SeerSDK(username, password, instance=instance, tenant=tenant)
     print("✓ Connected to PAS successfully!")
 ```
 
