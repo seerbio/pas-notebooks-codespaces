@@ -4,7 +4,7 @@
     "dockerfile": "Dockerfile",
     "context": "..",
     "args": {
-      "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT}${localEnv:GITHUB_PAT_GITHUB_COM}"
+      "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
     }
   },
   "customizations": {
@@ -33,7 +33,7 @@
     }
   },
   "containerEnv": {
-    "GITHUB_PAT": "${localEnv:SEERBIO_GITHUB_PAT}${localEnv:GITHUB_PAT_GITHUB_COM}"
+    "GITHUB_PAT": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
   },
   "forwardPorts": [8888],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
