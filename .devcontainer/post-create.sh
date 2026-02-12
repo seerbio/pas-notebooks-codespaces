@@ -27,9 +27,28 @@ export PAS_VENV="${PWD}/notebooks/.venv"
 # Add PAS_VENV to bash profile for persistence
 echo "export PAS_VENV=\"${PWD}/notebooks/.venv\"" >> ~/.bashrc
 
-# Ensure Jupyter extensions are installed
-echo "Installing Jupyter extensions..."
-jupyter labextension install @jupyter-widgets/jupyterlab-manager --no-build 2>/dev/null || true
+# Register R kernel with Jupyter (if not already registered)
+# Note: The jupyter CLI (from jupyter-core/jupyter-client) is needed for IRkernel registration
+# VS Code's Jupyter extension provides the notebook UI, but R kernel registration requires kernelspec
+echo "Registering R kernel with Jupyter..."
+if command -v jupyter &> /dev/null; then
+    # Check if R kernel is already registered
+    if jupyter kernelspec list 2>/dev/null | grep -qw '^[[:space:]]*ir'; then
+        echo "R kernel 'ir' already registered, skipping..."
+    else
+        # Register the R kernel
+        if Rscript -e 'IRkernel::installspec(name = "ir", displayname = "R")' 2>/dev/null; then
+            echo "R kernel registered successfully!"
+        else
+            echo "Warning: Failed to register R kernel. You may need to run manually:"
+            echo "  Rscript -e 'IRkernel::installspec(name = \"ir\", displayname = \"R\")'"
+        fi
+    fi
+else
+    echo "Warning: jupyter command not found. Skipping R kernel registration."
+    echo "If you need the R kernel, ensure Jupyter is installed and run:"
+    echo "  Rscript -e 'IRkernel::installspec(name = \"ir\", displayname = \"R\")'"
+fi
 
 # Display environment information
 echo "================================"
@@ -37,9 +56,9 @@ echo "Environment setup complete!"
 echo "================================"
 echo "Python version: $(python --version)"
 echo "R version: $(R --version | head -n 1)"
-echo "Jupyter version: $(jupyter --version 2>&1 | head -n 1)"
+echo "Jupyter kernelspec: $(jupyter kernelspec --version 2>&1 || echo 'CLI not available')"
 echo "Virtual environment: $PAS_VENV"
 echo "================================"
 echo "You can now create and run Python and R notebooks!"
-echo "To start JupyterLab, run: jupyter lab --ip=0.0.0.0 --no-browser"
+echo "Note: VS Code's Jupyter extension provides the notebook interface."
 echo "================================"
