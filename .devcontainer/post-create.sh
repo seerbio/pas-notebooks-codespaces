@@ -35,7 +35,7 @@ jupyter labextension install @jupyter-widgets/jupyterlab-manager --no-build 2>/d
 echo "Registering R kernel with Jupyter..."
 if command -v jupyter &> /dev/null; then
     # Check if R kernel is already registered
-    if jupyter kernelspec list 2>/dev/null | grep -q "^\s*ir\s"; then
+    if jupyter kernelspec list 2>/dev/null | grep -qw '^[[:space:]]*ir'; then
         echo "R kernel 'ir' already registered, skipping..."
     else
         # Register the R kernel
