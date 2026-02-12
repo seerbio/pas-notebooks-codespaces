@@ -62,13 +62,7 @@ These credentials are stored locally in your Codespace and are not committed to 
    - Select your kernel (Python 3 or R) from the top-right corner
    - Start coding!
 
-### Option 2: Using Jupyter Lab Interface
-
-If you prefer the traditional Jupyter interface:
-
-1. Open a terminal in your Codespace (Terminal → New Terminal)
-2. Run: `jupyter lab --ip=0.0.0.0 --no-browser`
-3. Click on the link that appears (it will open Jupyter Lab in a new tab)
+**Note:** This environment uses VS Code's built-in Jupyter extension for running notebooks. If you need the traditional JupyterLab interface, you can install it separately with `pip install jupyterlab`.
 
 ## 📚 What's Included
 
@@ -80,7 +74,7 @@ This environment comes pre-configured with:
 - **Visualization:** Matplotlib, Seaborn, Plotly
 - **Machine Learning:** scikit-learn
 - **Statistical Analysis:** statsmodels
-- **Jupyter:** JupyterLab, Notebook, IPython
+- **Jupyter:** IPython kernel support (notebooks run via VS Code's Jupyter extension)
 
 ### R Packages
 **Core Data Science:**
