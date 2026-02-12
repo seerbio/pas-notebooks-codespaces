@@ -21,20 +21,44 @@ The devcontainer will automatically use this secret during build and at runtime 
 
 ## 🔑 PAS Credentials Setup
 
-To connect to the Proteograph Analysis Suite (PAS) API, you'll need your PAS credentials. When you first open the Codespace, you'll be prompted to enter these credentials. They will be stored securely in your home directory and automatically loaded in future sessions.
+To connect to the Proteograph Analysis Suite (PAS) API, you need to configure PAS credentials as GitHub Codespaces secrets.
 
-**You can also set them later by running:**
-```bash
-source .devcontainer/setup-pas-credentials.sh
-```
+### Two Ways to Set Secrets:
 
-The following environment variables will be configured:
-- `PAS_USERNAME` - Your PAS username
-- `PAS_PASSWORD` - Your PAS password
-- `PAS_INSTANCE` - Your PAS instance (e.g., US, EU)
-- `PAS_TENANT` - Your PAS tenant name
+#### Option 1: User Secrets (Recommended)
+**Available to ALL your Codespaces across any repository**
 
-These credentials are stored locally in your Codespace and are not committed to the repository.
+1. Go to your personal settings: https://github.com/settings/codespaces
+2. Click "New secret" and add each of the following:
+
+| Secret name | Example value | Description |
+|------------|---------------|-------------|
+| `PAS_USERNAME` | your_username | Your PAS username |
+| `PAS_PASSWORD` | your_password | Your PAS password |
+| `PAS_INSTANCE` | US | Your PAS instance (US or EU) |
+| `PAS_TENANT` | PAS AI Data Team Testing | Your PAS tenant name |
+
+3. After adding secrets, rebuild your Codespace: `Cmd/Ctrl+Shift+P` → "Codespaces: Rebuild Container"
+
+**Benefits:** Set once, available in all your Codespaces (any repository). Great for personal use.
+
+#### Option 2: Repository Secrets
+**Only available to Codespaces created from THIS repository**
+
+1. Go to this repository's Settings → Secrets and variables → Codespaces
+2. Click "New repository secret" and add the same secrets as above
+3. Rebuild your Codespace after adding secrets
+
+**Benefits:** Good for team/shared credentials that should only work with this specific repository.
+
+---
+
+**💡 Quick Setup via VS Code Command Palette** (`Cmd/Ctrl+Shift+P`):
+- **"Codespaces: Manage User Secrets"** - Native VS Code UI to add/edit your secrets
+- **"Tasks: Run Task" → "Check PAS Credentials Status"** - Verifies your credentials are configured
+
+The credentials are stored securely by GitHub and automatically injected as environment variables when your Codespace starts.
+
 
 ## 🚀 Quick Start
 
@@ -46,9 +70,10 @@ These credentials are stored locally in your Codespace and are not committed to 
    - Click `Create codespace on main` (or your desired branch)
    - Wait for the environment to build (first time may take 5-10 minutes)
 
-2. **Configure PAS Credentials:**
-   - When the Codespace opens, you'll be prompted to enter your PAS username and password
-   - These credentials will be stored securely and loaded automatically in future sessions
+2. **Verify PAS Credentials:**
+   - When the Codespace opens, check the terminal for credential status
+   - If not configured, open Command Palette (`Cmd/Ctrl+Shift+P`) → "Codespaces: Manage User Secrets"
+   - After adding secrets, rebuild your Codespace for changes to take effect
    - You can skip this step and configure credentials later if needed
 
 3. **Start Working:**
@@ -126,7 +151,7 @@ This environment comes pre-configured with:
    ```python
    import pandas as pd
    import matplotlib.pyplot as plt
-   
+
    # Your analysis here
    df = pd.DataFrame({'x': [1, 2, 3], 'y': [4, 5, 6]})
    df.plot(x='x', y='y')
@@ -141,7 +166,7 @@ This environment comes pre-configured with:
 3. Add a code cell and write your R code:
    ```r
    library(ggplot2)
-   
+
    # Your analysis here
    df <- data.frame(x = c(1, 2, 3), y = c(4, 5, 6))
    ggplot(df, aes(x=x, y=y)) + geom_line()
@@ -225,7 +250,7 @@ After making changes to configuration files:
 ## 💡 Tips for Beginners
 
 1. **Save Your Work:** Codespaces automatically save your files, but remember to commit and push to GitHub to preserve your work permanently
-   
+
 2. **Keyboard Shortcuts:**
    - `Shift + Enter`: Run current cell and move to next
    - `Ctrl + Enter`: Run current cell

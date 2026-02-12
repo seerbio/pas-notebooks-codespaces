@@ -62,5 +62,6 @@
   },
   "forwardPorts": [8888],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "bash .devcontainer/check-pas-credentials.sh",
   "remoteUser": "vscode"
 }
