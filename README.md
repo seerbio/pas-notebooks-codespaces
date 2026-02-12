@@ -113,15 +113,6 @@ This environment comes pre-configured with:
 
 **Statistical Analysis:**
 - **lme4:** Linear mixed-effects models
-- **performance:** Model quality assessment
-- **panelr:** Panel data analysis
-- **parameters:** Extract and describe model parameters
-
-**Utilities:**
-- **sessioninfo:** Session and package information
-- **httr2:** Modern HTTP client
-- **ellmer:** LLM (Large Language Model) integration
-- **paws.common:** AWS SDK utilities
 
 **Bioconductor Packages:**
 - **iq:** Protein quantification
@@ -129,7 +120,7 @@ This environment comes pre-configured with:
 - **msqrob2:** Robust differential analysis for proteomics
 
 **Seer Custom Packages:**
-- **PASToolsR:** Tools for PAS analysis (includes utilities previously in PASAIUtils)
+- **PASToolsR:** Tools for PAS analysis
 
 **Note:** This environment uses the `pak` package manager for R, which automatically handles system dependencies.
 
@@ -138,133 +129,6 @@ This environment comes pre-configured with:
 - Jupyter
 - R Language Support
 - Quarto
-
-## 📝 Creating Your First Notebook
-
-### Python Notebook
-
-1. Create a new file: `notebooks/my_notebook.ipynb`
-2. VSCode will open it as a Jupyter notebook
-3. Click `+ Code` to add a code cell
-4. Select Python kernel from the top-right
-5. Write your code:
-   ```python
-   import pandas as pd
-   import matplotlib.pyplot as plt
-
-   # Your analysis here
-   df = pd.DataFrame({'x': [1, 2, 3], 'y': [4, 5, 6]})
-   df.plot(x='x', y='y')
-   plt.show()
-   ```
-6. Press `Shift + Enter` to run the cell
-
-### R Notebook
-
-1. Create a new file: `notebooks/my_r_notebook.ipynb`
-2. Click the kernel selector (top-right) and choose `R`
-3. Add a code cell and write your R code:
-   ```r
-   library(ggplot2)
-
-   # Your analysis here
-   df <- data.frame(x = c(1, 2, 3), y = c(4, 5, 6))
-   ggplot(df, aes(x=x, y=y)) + geom_line()
-   ```
-4. Press `Shift + Enter` to run the cell
-
-## 🔗 Connecting to PAS
-
-To use the Seer PAS SDK in your Python notebooks:
-
-```python
-import os
-from seer_pas_sdk import SeerSDK
-
-# Credentials are automatically loaded from environment variables
-username = os.getenv("PAS_USERNAME")
-password = os.getenv("PAS_PASSWORD")
-instance = os.getenv("PAS_INSTANCE")
-tenant = os.getenv("PAS_TENANT")
-
-if not all([username, password, instance, tenant]):
-    print("⚠️  PAS credentials not found!")
-    print("Run: source .devcontainer/setup-pas-credentials.sh")
-else:
-    # Connect to PAS
-    sdk = SeerSDK(username, password, instance=instance, tenant=tenant)
-    print("✓ Connected to PAS successfully!")
-```
-
-If you haven't set up your credentials yet, run this in a terminal:
-```bash
-source .devcontainer/setup-pas-credentials.sh
-```
-
-## 🔧 Customization
-
-### Adding Python Packages
-
-Edit `notebooks/pyproject.toml` and add your package to the dependencies list:
-```toml
-[project]
-dependencies = [
-    "your-package-name>=version",
-    # ... other packages
-]
-```
-
-Then rebuild your Codespace or run:
-```bash
-pip install -e notebooks/
-```
-
-### Adding R Packages
-
-The easiest way to add R packages is using the `pak` package manager, which automatically handles system dependencies.
-
-In an R console or notebook:
-```r
-# Install from CRAN
-pak::pkg_install("package-name")
-
-# Install from GitHub
-pak::pkg_install("github::username/repo")
-
-# Install from Bioconductor
-pak::pkg_install("bioc::package-name")
-```
-
-To make the package permanent, add it to the Dockerfile:
-1. Edit `.devcontainer/Dockerfile`
-2. Add your package to the pak::pkg_install() command
-3. Rebuild the container
-
-### Rebuilding the Container
-
-After making changes to configuration files:
-1. Press `F1` (or `Cmd/Ctrl + Shift + P`)
-2. Type "Rebuild Container"
-3. Select `Codespaces: Rebuild Container`
-
-## 💡 Tips for Beginners
-
-1. **Save Your Work:** Codespaces automatically save your files, but remember to commit and push to GitHub to preserve your work permanently
-
-2. **Keyboard Shortcuts:**
-   - `Shift + Enter`: Run current cell and move to next
-   - `Ctrl + Enter`: Run current cell
-   - `A`: Insert cell above (in command mode)
-   - `B`: Insert cell below (in command mode)
-
-3. **Stopping Your Codespace:**
-   - Codespaces automatically stop after 30 minutes of inactivity
-   - You can manually stop it from the Codespaces menu
-   - Don't forget to commit your changes before stopping!
-
-4. **Getting Help:**
-   - Python: Use `help(function_name)` or `?function_name` in IPython
-   - R: Use `?function_name` or `help(function_name)`
 
 ## 🔍 Directory Structure
 
@@ -280,13 +144,6 @@ pas_notebooks_codespaces/
 │   └── sample_r_notebook.ipynb
 └── README.md               # This file
 ```
-
-## 🤝 Contributing
-
-If you need additional packages or have suggestions for improving this environment:
-1. Edit the relevant configuration files
-2. Test in your Codespace
-3. Submit a pull request
 
 ## 📖 Additional Resources
 
