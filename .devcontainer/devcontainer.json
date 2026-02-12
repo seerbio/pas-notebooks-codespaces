@@ -1,19 +1,33 @@
 {
   "name": "PAS Notebooks - Python & R",
-  
+
   // OPTION 1: Use pre-built image (FAST - recommended for users, no build time)
   // Uncomment the line below and comment out the "build" section
   "image": "ghcr.io/seerbio/pas_notebooks_codespaces/devcontainer:latest",
-  
+
   // OPTION 2: Build locally (SLOW - only for testing changes to Dockerfile)
   // Uncomment the "build" section below and comment out the "image" line
   // "build": {
   //   "dockerfile": "Dockerfile",
   //   "context": "..",
   //   "args": {
-  //     "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}"
+  //     "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT}"
   //   }
   // },
+  "secrets": {
+    "PAS_USERNAME": {
+      "description": "PAS Username"
+    },
+    "PAS_PASSWORD": {
+      "description": "PAS Password"
+    },
+    "PAS_INSTANCE": {
+      "description": "PAS instance (US or EU)"
+    },
+    "PAS_TENANT": {
+      "description": "PAS tenant name (e.g. PAS AI Data Team Testing)"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
@@ -38,12 +52,15 @@
       }
     }
   },
-  "containerEnv": {
-    "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT:${localEnv:GITHUB_PAT_GITHUB_COM}}",
-    "PAS_VENV": "${containerWorkspaceFolder}/notebooks/.venv"
+  "remoteEnv": {
+    "GITHUB_PAT_GITHUB_COM": "${localEnv:SEERBIO_GITHUB_PAT}",
+    "PAS_VENV": "${containerWorkspaceFolder}/notebooks/.venv",
+    "PAS_USERNAME": "${secret:PAS_USERNAME}",
+    "PAS_PASSWORD": "${secret:PAS_PASSWORD}",
+    "PAS_INSTANCE": "${secret:PAS_INSTANCE}",
+    "PAS_TENANT": "${secret:PAS_TENANT}"
   },
   "forwardPorts": [8888],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
-  "postAttachCommand": "bash .devcontainer/setup-pas-credentials.sh",
   "remoteUser": "vscode"
 }
