@@ -27,9 +27,9 @@ RUN Rscript \
     -e 'quit(save="no", runLast=FALSE, status = !require("pak", character.only = TRUE))'
 
 # Install IRkernel for Jupyter
+# Note: IRkernel::installspec() is deferred to post-create.sh after Jupyter is available
 RUN Rscript \
-    -e 'pak::pkg_install(c("IRkernel"))' \
-    -e 'IRkernel::installspec(name = "ir", displayname = "R")'
+    -e 'pak::pkg_install(c("IRkernel"))'
 
 # Pre-install public R packages required by PAS AI notebooks
 RUN Rscript \

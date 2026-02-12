@@ -31,6 +31,27 @@ echo "export PAS_VENV=\"${PWD}/notebooks/.venv\"" >> ~/.bashrc
 echo "Installing Jupyter extensions..."
 jupyter labextension install @jupyter-widgets/jupyterlab-manager --no-build 2>/dev/null || true
 
+# Register R kernel with Jupyter (if not already registered)
+echo "Registering R kernel with Jupyter..."
+if command -v jupyter &> /dev/null; then
+    # Check if R kernel is already registered
+    if jupyter kernelspec list 2>/dev/null | grep -q "^\s*ir\s"; then
+        echo "R kernel 'ir' already registered, skipping..."
+    else
+        # Register the R kernel
+        if Rscript -e 'IRkernel::installspec(name = "ir", displayname = "R")' 2>/dev/null; then
+            echo "R kernel registered successfully!"
+        else
+            echo "Warning: Failed to register R kernel. You may need to run manually:"
+            echo "  Rscript -e 'IRkernel::installspec(name = \"ir\", displayname = \"R\")'"
+        fi
+    fi
+else
+    echo "Warning: jupyter command not found. Skipping R kernel registration."
+    echo "If you need the R kernel, ensure Jupyter is installed and run:"
+    echo "  Rscript -e 'IRkernel::installspec(name = \"ir\", displayname = \"R\")'"
+fi
+
 # Display environment information
 echo "================================"
 echo "Environment setup complete!"
