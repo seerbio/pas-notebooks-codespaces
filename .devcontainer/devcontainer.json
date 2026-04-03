@@ -25,7 +25,7 @@
       "description": "PAS instance (US or EU)"
     },
     "PAS_TENANT": {
-      "description": "PAS tenant name (e.g. PAS AI Data Team Testing)"
+      "description": "PAS tenant name"
     }
   },
   "customizations": {
