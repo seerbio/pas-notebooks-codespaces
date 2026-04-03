@@ -37,7 +37,7 @@ RUN Rscript \
 
 # Pre-install Seer R packages (public or bound to PAS AI) required by PAS AI notebooks
 RUN Rscript \
-    -e 'pak::pkg_install("github::seerbio/PASToolsR")'
+    -e 'pak::pkg_install("github::seerbio/PASToolsR@*release")'
 
 # Set up working directory
 WORKDIR /workspace
